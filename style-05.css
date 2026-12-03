@@ -1,0 +1,29 @@
+
+.frontier-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:5px 0}
+.frontier-menu button{font-size:11px;font-weight:750;padding:10px 8px;border-color:#52747f;background:linear-gradient(145deg,#1d3445,#112431)}
+.frontier-menu #enterHangar{grid-column:1/-1;background:linear-gradient(110deg,#204c4c,#1b3545);border-color:#76b9b2;color:#bdfbf0;text-align:left}
+.frontier-menu #enterHangar b{float:right;font-size:10px;letter-spacing:.7px;color:#8fe4db}
+.frontier-profile{display:flex;align-items:center;gap:12px;border:1px solid #3c566b;border-radius:9px;padding:8px 10px;background:#0c1c2b;margin:6px 0}
+.frontier-profile .rank-mark{font-size:22px;color:#f0cc87;line-height:1}
+.frontier-profile strong{display:block;font-size:12px;color:#f7dfa4;letter-spacing:.7px}
+.frontier-profile small{font:9px var(--mono);color:#9fb9cb}
+.frontier-xp{flex:1;min-width:90px}
+.frontier-xp .track{margin-top:4px;height:4px}
+.frontier-xp .track span{background:linear-gradient(90deg,#7ed4ce,#edd08c)}
+.frontier-armory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.frontier-armory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.frontier-item{border:1px solid #365368;border-radius:11px;overflow:hidden;background:linear-gradient(150deg,#172c3b,#0d1c29);padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.frontier-item.active{border-color:#75c9ba;background:linear-gradient(145deg,#214447,#10262c)}
+.frontier-item h3{font-size:15px;line-height:1.3}
+.frontier-item button{margin-top:auto;font-size:11px;padding:9px 6px}
+.frontier-weapon-canvas{display:block;width:100%;height:auto;aspect-ratio:400/172;border-radius:6px}
+.frontier-note{font-size:12px;line-height:1.55;color:#b8cbd8;margin-bottom:8px}
+.frontier-stats{font:9px var(--mono);color:#c8e1e7;line-height:1.5}
+.frontier-customize{margin-top:12px;border:1px solid #3f5f70;border-radius:10px;background:#102434;padding:13px}
+.frontier-customize h3{font-size:15px;margin-bottom:9px}
+.frontier-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.frontier-fields label{font-size:11px;color:#b4cfdb}
+.frontier-fields select{display:block;width:100%;margin-top:6px;padding:9px;background:#081b29;border:1px solid #46677a;border-radius:6px;color:#ecf6f8;font:12px system-ui}
+.frontier-story-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frontier-shop-link{margin:0 0 12px}
+@media(max-width:760px){.frontier-armory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.frontier-story-list{grid-template-columns:1fr}.frontier-item{padding:9px}.frontier-fields{gap:6px}.frontier-armory-head h3{font-size:14px}}

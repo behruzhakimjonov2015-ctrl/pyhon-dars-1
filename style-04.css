@@ -1,0 +1,68 @@
+
+/* STARSHIP MEGA / custom vector cinematic key art + squad lobby */
+.launch-dialog{grid-template-columns:minmax(0,46%) minmax(0,54%);width:min(960px,97vw);background:#091521;border:1px solid #416071;box-shadow:0 30px 100px #000b,0 0 85px #1c96992b;}
+.launch-art{position:relative;min-height:650px!important;padding:0!important;overflow:hidden;isolation:isolate;background:#071321;border-radius:19px 0 0 19px;border-right:1px solid #3d6976}
+.lobby-key-visual{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.lobby-key-visual svg{width:100%;height:100%;display:block;filter:contrast(1.06) saturate(1.12)}
+.launch-art::after{content:"";position:absolute;z-index:1;pointer-events:none;inset:0;background:linear-gradient(180deg,#030b18dd 0%,#0713213d 27%,transparent 48%,#030b18b8 85%,#010712 100%);}
+.launch-art[data-map=lunar] .lobby-key-visual svg{filter:hue-rotate(16deg) saturate(.83)}
+.launch-art[data-map=volcano] .lobby-key-visual svg{filter:hue-rotate(-132deg) saturate(1.1)}
+.lobby-key-top{position:absolute;z-index:2;top:31px;left:28px;right:24px;pointer-events:none;text-shadow:0 3px 26px #041624}
+.lobby-signal{display:flex;align-items:center;gap:9px;color:#a2d8e6;font:700 9px/1.4 var(--mono);letter-spacing:2px}
+.lobby-signal-dot{width:7px;height:7px;background:#6eefd8;border-radius:50%;box-shadow:0 0 10px #65ffdc,0 0 25px #65ffdc}
+.launch-art h2.lobby-key-title{font-size:clamp(37px,4.3vw,63px)!important;letter-spacing:-2.5px!important;line-height:.94!important;margin:15px 0 9px!important;font-weight:950!important}
+.lobby-key-title em{display:block;font-style:normal;letter-spacing:4px;color:#98f7ed;text-shadow:0 0 28px #49cdd678}
+.lobby-key-subtitle{font:700 10px/1.5 var(--mono);letter-spacing:1.3px;color:#e4f1f4}
+.launch-art .lobby-map-dock{position:absolute;z-index:3;left:22px;right:22px;bottom:49px;width:auto!important;display:grid;grid-template-columns:122px minmax(0,1fr);align-items:center;gap:12px;border:1px solid #91c7cc77;border-radius:12px;padding:9px;background:#071522ee;box-shadow:0 7px 22px #0009;margin:0!important;transform:none!important}
+.launch-art .lobby-map-dock canvas{display:block;width:122px;height:72px;aspect-ratio:unset!important;object-fit:contain!important;border:1px solid #6a9fab70;border-radius:7px;background:#091e31}
+.launch-art .lobby-destination-copy{min-width:0}
+.launch-art .lobby-destination-copy small{display:block;font:700 9px/1.4 var(--mono);letter-spacing:1.1px;color:#79e5d5;margin-bottom:7px}
+.launch-art .lobby-map-dock #launchDestination{background:transparent;border:0;padding:0;color:#edfaff;font:700 13px/1.4 system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+.lobby-key-bottom{position:absolute;z-index:3;bottom:17px;left:25px;right:25px;display:flex;justify-content:space-between;gap:12px;color:#9fc3d3;font:700 8px/1.3 var(--mono);letter-spacing:1.3px}
+.launch-art #launchWorldType{display:block!important;color:#9fc3d3;font:700 8px/1.3 var(--mono);letter-spacing:1.1px}
+.launch-content{background:radial-gradient(ellipse at 90% 0,#1d3549a0,transparent 45%),linear-gradient(155deg,#0f1e2e,#071421 83%);padding:27px 28px!important}
+.launch-content #launchTitle{font-weight:850;letter-spacing:-.7px;font-size:28px;margin:2px 0 6px;color:#f2f9ff}
+.lobby-feature-strip{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px}
+.lobby-feature-strip span{color:#abdee3;border:1px solid #386678;background:#0d2936;border-radius:6px;padding:4px 7px;font:700 8px var(--mono);letter-spacing:.6px}
+.launch-content .role-choice{border-radius:12px;margin:5px 0;background:#142938;border:1px solid #315369;box-shadow:inset 0 1px #ffffff0a}
+.launch-content .role-choice.crew{border:1px solid #57cdb793;background:linear-gradient(115deg,#174740,#11332f)}
+.launch-content .role-choice.crew:hover{background:#245c50!important}
+.launch-content .role-choice.online{border:1px solid #668fe08a;background:linear-gradient(115deg,#203d57,#1a2d44)}
+.launch-content .role-choice strong{font-size:13px}
+.launch-content .role-choice .choice-icon{font-size:25px}
+.launch-content .player-count-setting,.launch-content .map-summary{background:#0c1e2b;border:1px solid #365569;border-radius:11px}
+.launch-content .mode-setting{background:linear-gradient(115deg,#152d3e,#102638)}
+.launch-content .player-count-setting select{background:#0c2433;border-color:#476c82}
+.launch-content #launchMain .button-row{gap:8px}
+.launch-content #launchMain .button-row>button{background:#182b3e;border-color:#456175}
+.launch-content #launchMain .button-row>button:hover{background:#26415c}
+.launch-content .shop-launch{background:linear-gradient(100deg,#362d21,#2b271f);border-color:#8f713b}
+.launch-content .shop-launch:hover{background:#453824!important}
+.launch-content #lobbyPanel .room-card{background:linear-gradient(125deg,#123e44,#0b222f);border-color:#4c9b9f}
+.launch-content #lobbyPanel .room-card strong{color:#96fae9;text-shadow:0 0 22px #55d9c44b}
+.launch-content #lobbyPanel .lobby-person{background:#142b3a;border-color:#3b6577}
+.launch-content #lobbyPanel .lobby-person small{color:#9be8d7}
+.launch-content input:focus-visible,.launch-content select:focus-visible{outline:2px solid #72ebd9;outline-offset:2px}
+@media(max-width:760px){
+ .launch-dialog{grid-template-columns:1fr;max-height:calc(100dvh - 16px)}
+ .launch-art{display:block!important;min-height:202px!important;height:202px;border-radius:17px 17px 0 0;border-right:0;border-bottom:1px solid #3c7580}
+ .lobby-key-visual svg{object-fit:cover;object-position:50% 61%;filter:saturate(1.2) brightness(.86)}
+ .lobby-key-top{top:15px;left:16px;right:15px}
+ .launch-art h2.lobby-key-title{font-size:29px!important;letter-spacing:-1.2px!important;margin:8px 0 6px!important}
+ .lobby-key-title em{letter-spacing:2px}
+ .lobby-signal{font-size:7px;letter-spacing:1px}
+ .lobby-key-subtitle{font-size:7px;letter-spacing:1px}
+ .launch-art .lobby-map-dock{left:auto;right:9px;bottom:12px;grid-template-columns:58px;gap:3px;width:90px!important;padding:5px}
+ .launch-art .lobby-map-dock canvas{width:76px;height:43px}
+ .launch-art .lobby-map-dock .lobby-destination-copy small{font-size:6px;margin-bottom:0}
+ .launch-art .lobby-map-dock #launchDestination{font-size:8px;line-height:1.1}
+ .lobby-key-bottom{display:none}
+ .launch-content{padding:17px!important}
+ .launch-content #launchTitle{font-size:23px}
+ .lobby-feature-strip{margin:1px 0 4px}
+ .lobby-feature-strip span{font-size:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lobby-signal-dot{animation:lobbyPulse 3s ease-in-out infinite}
+ @keyframes lobbyPulse{50%{opacity:.45;box-shadow:0 0 14px #65ffdc,0 0 38px #65ffdc}}
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f18">
+<title>Starship Mega | Rebuilt 3D</title>
+<link rel="stylesheet" href="styles/style-01.css">
+<link rel="stylesheet" href="styles/style-02.css">
+<link rel="stylesheet" href="styles/style-03.css"><link rel="stylesheet" href="styles/style-04.css">
+
+<link rel="stylesheet" href="styles/style-05.css">
+
+<link rel="stylesheet" href="styles/style-06.css">
+</head>
+<body>
+<div class="app">
+ <header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">✧</div><div><h1>STARSHIP MEGA</h1><small>CINEMATIC EDITION</small></div></div><div class="top-status"><span id="connectionLabel"><i class="live-dot"></i>SOLO + WI-FI READY</span><button id="shopButton" class="icon-button shop-short">Market · <b data-credits>150</b></button><button id="soundButton" class="icon-button" aria-label="Toggle sound">Sound off</button><button id="pauseButton" class="icon-button" disabled>Pause <kbd>P</kbd></button></div></header>
+ <section class="missionbar"><div><h2 id="missionHeading">Starship</h2><small id="missionSubtitle"></small></div><div class="progress-wrap"><div class="progress-label"><span id="progressLabel">CREW TASKS</span><span id="progressCount">00 / 24</span></div><div class="track" role="progressbar" aria-label="Crew task progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div></div></section>
+ <div id="alarm" class="alarm" hidden><div><b id="alarmName">SYSTEM ALERT</b><br><span id="alarmHint"></span></div><strong id="alarmTime"></strong></div>
+ <main class="workspace"><section><div class="viewport"><canvas id="ship" width="1920" height="1088" aria-label="Spaceship map. Move with WASD or arrow keys."></canvas><div class="map-meta"><span id="deckLabel" class="pill">STARSHIP · ORBITAL RESEARCH VESSEL</span><span id="mapClock" class="pill">MISSION 00:00</span></div><div class="expedition-hud"><div class="mini-label">DECK NAVIGATION</div><canvas id="miniMap" width="270" height="135"></canvas><div id="objectiveNav">Explore the deck</div><div class="sprint-label">STAMINA <span id="staminaValue">100%</span></div><div class="stamina-track"><i id="staminaFill"></i></div></div><div id="mapHint" class="map-hint"></div></div>
+ <div class="cinema-tools" aria-label="3D camera settings">
+ <label>VIEW <select id="cameraMode" aria-label="Camera mode"><option value="tactical">F2 · Tactical</option><option value="third">F3 · Third-person</option><option value="first">F1 · First-person</option></select></label>
+ <label>QUALITY <select id="graphicsQuality" aria-label="Graphics quality"><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">High</option></select></label>
+ <button id="resetCamera" type="button" title="Reset camera (H)">Reset view</button><button id="shiftLockButton" type="button" aria-pressed="false" title="Left Shift toggles mouse lock; Right Shift sprints; Esc releases" disabled>SHIFT LOCK: OFF</button><span class="camera-tip">L Shift: lock · R Shift: sprint · Esc: release · Drag / scroll</span><small><span id="renderStatus">3D ready</span> · <span id="fpsLabel">-- FPS</span></small>
+ </div>
+ <div class="actions"><button id="abilityButton" class="action" disabled hidden>ABILITY (F)</button><button id="view3DButton" class="action" type="button">3D ON (T)</button><button id="overviewButton" class="action" type="button">MAP (N)</button><button class="action" id="useButton" disabled><span><span class="action-icon">⌘</span> USE</span><kbd>E</kbd></button><button class="action danger-button" id="killButton" disabled><span>ELIMINATE</span><kbd>Q</kbd></button><button class="action danger-button" id="sabotageButton" disabled><span>SABOTAGE</span><kbd>B</kbd></button><button class="action" id="cameraButton" disabled><span>CAMERAS</span><kbd>C</kbd></button><button class="action" id="reportButton" disabled><span>REPORT</span><kbd>R</kbd></button><button class="action" id="ventButton" disabled><span>VENT</span><kbd>V</kbd></button></div>
+ 
+ <div class="action-note"><span>MOVE <b>WASD / ARROWS</b> · SPRINT <b>SHIFT</b> · MAP <b>N</b> &nbsp; · &nbsp; MEETING <b>M</b> &nbsp; · &nbsp; PAUSE <b>P</b></span><span id="actionStatus">All systems nominal</span></div>
+ <div class="touch-controls" aria-label="Touch movement"><button data-move="left" aria-label="Move left">◀</button><div class="touch-column"><button data-move="up" aria-label="Move up">▲</button><button data-move="down" aria-label="Move down">▼</button></div><button data-move="right" aria-label="Move right">▶</button><button data-move="sprint" aria-label="Sprint">RUN</button></div></section>
+ <aside class="sidebar"><section class="panel"><div class="panel-head">PERSONNEL FILE</div><div class="role-card"><div id="roleIcon" class="mini-pilot" style="color:#69e4d2"></div><div><div id="roleName" class="role-name">Awaiting launch</div><div id="roleNote" class="role-note"></div></div></div><p id="objective" class="objective"></p></section><section class="panel"><div class="panel-head" id="taskListHeading">YOUR ASSIGNMENTS</div><div id="taskList"></div></section><section class="panel"><div class="panel-head">ONBOARD CREW <span id="aliveCount"></span></div><div id="roster" class="roster"></div></section><section class="panel"><div class="panel-head">SHIP SYSTEMS</div><div class="system-row"><span>Power</span><b id="powerStatus">ONLINE</b></div><div class="system-row"><span>Reactor</span><b id="reactorStatus">STABLE</b></div><div class="system-row"><span>Camera link</span><b id="commsStatus">CONNECTED</b></div><div class="system-row"><span>Bulkheads</span><b id="doorsStatus">OPEN</b></div></section><section class="panel hint-panel"></section></aside></main>
+ <footer class="footer"><span>STARSHIP MEGA / EXPEDITION</span><span>5 MAPS · SKIN MARKET · SHARED WI-FI</span></footer>
+</div>
+<div id="launchOverlay" class="overlay">
+ <section class="dialog launch-dialog" role="dialog" aria-modal="true" aria-labelledby="launchTitle">
+  <div class="launch-art" id="lobbyKeyArt" data-map="starship">
+    <div class="lobby-key-visual" aria-hidden="true"><svg viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="art-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07182b"/><stop offset=".48" stop-color="#040b18"/><stop offset="1" stop-color="#01040a"/></linearGradient>
+ <radialGradient id="art-neb" cx="65%" cy="28%" r="59%"><stop stop-color="#225777" stop-opacity=".82"/><stop offset=".36" stop-color="#143f59" stop-opacity=".33"/><stop offset="1" stop-color="#061326" stop-opacity="0"/></radialGradient>
+ <radialGradient id="art-planet" cx="31%" cy="23%" r="79%"><stop stop-color="#5ba9c4"/><stop offset=".3" stop-color="#266484"/><stop offset=".68" stop-color="#173651"/><stop offset="1" stop-color="#081929"/></radialGradient>
+ <radialGradient id="art-visor" cx="29%" cy="10%" r="96%"><stop stop-color="#e8ffff"/><stop offset=".2" stop-color="#95dff5"/><stop offset=".5" stop-color="#2a8ab1"/><stop offset=".85" stop-color="#103b65"/><stop offset="1" stop-color="#061c37"/></radialGradient>
+ <linearGradient id="art-armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6df4e2"/><stop offset=".27" stop-color="#238a95"/><stop offset=".59" stop-color="#1b485e"/><stop offset="1" stop-color="#0c243c"/></linearGradient>
+ <linearGradient id="art-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7eef1"/><stop offset=".23" stop-color="#7893a4"/><stop offset=".57" stop-color="#394a61"/><stop offset="1" stop-color="#141f30"/></linearGradient>
+ <linearGradient id="art-gunmetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#526c7d"/><stop offset=".43" stop-color="#1d303f"/><stop offset="1" stop-color="#081520"/></linearGradient>
+ <linearGradient id="art-corridor" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#0a1a2b"/><stop offset=".5" stop-color="#27465b"/><stop offset="1" stop-color="#0a1727"/></linearGradient>
+ <linearGradient id="art-floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b3a4b"/><stop offset=".3" stop-color="#101d2c"/><stop offset="1" stop-color="#060e19"/></linearGradient>
+ <radialGradient id="art-reactor"><stop stop-color="#b7ffff" stop-opacity=".85"/><stop offset=".3" stop-color="#61edda" stop-opacity=".43"/><stop offset="1" stop-color="#56deef" stop-opacity="0"/></radialGradient>
+ <linearGradient id="art-warm" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#ffdba2"/><stop offset=".5" stop-color="#f1a253"/><stop offset="1" stop-color="#72431e"/></linearGradient>
+ <filter id="art-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="art-soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="34"/></filter>
+ <filter id="art-shadow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="18"/></filter>
+ <clipPath id="art-helmet-clip"><path d="M368 617 Q370 565 455 554 Q547 553 561 620 L561 694 Q556 732 464 740 Q381 729 368 689 Z"/></clipPath>
+</defs>
+<rect width="900" height="1200" fill="url(#art-bg)"/>
+<rect width="900" height="1200" fill="url(#art-neb)"/>
+<!-- distant stars --><circle cx="295" cy="129" r="0.95" fill="#9ed1ed" opacity="0.41"/><circle cx="609" cy="79" r="0.95" fill="#9ed1ed" opacity="0.40"/><circle cx="31" cy="265" r="0.95" fill="#ddfaff" opacity="0.38"/><circle cx="580" cy="436" r="0.95" fill="#fff4e7" opacity="0.26"/><circle cx="66" cy="275" r="0.95" fill="#9ed1ed" opacity="0.59"/><circle cx="738" cy="96" r="0.95" fill="#69e4d2" opacity="0.64"/><circle cx="142" cy="238" r="0.6" fill="#69e4d2" opacity="0.66"/><circle cx="734" cy="54" r="1.4" fill="#9ed1ed" opacity="0.43"/><circle cx="637" cy="444" r="0.6" fill="#ddfaff" opacity="0.51"/><circle cx="204" cy="139" r="0.95" fill="#fff4e7" opacity="0.41"/><circle cx="793" cy="502" r="1.4" fill="#9ed1ed" opacity="0.35"/><circle cx="320" cy="211" r="0.6" fill="#ddfaff" opacity="0.59"/><circle cx="411" cy="64" r="0.95" fill="#ddfaff" opacity="0.36"/><circle cx="180" cy="355" r="1.4" fill="#ddfaff" opacity="0.23"/><circle cx="135" cy="565" r="1.4" fill="#fff4e7" opacity="0.38"/><circle cx="738" cy="421" r="0.6" fill="#ddfaff" opacity="0.56"/><circle cx="106" cy="111" r="1.4" fill="#69e4d2" opacity="0.45"/><circle cx="569" cy="96" r="0.95" fill="#69e4d2" opacity="0.18"/><circle cx="121" cy="52" r="0.95" fill="#9ed1ed" opacity="0.63"/><circle cx="806" cy="143" r="0.95" fill="#fff4e7" opacity="0.48"/><circle cx="668" cy="694" r="0.6" fill="#9ed1ed" opacity="0.57"/><circle cx="550" cy="248" r="2.1" fill="#fff4e7" opacity="0.23"/><circle cx="401" cy="77" r="0.6" fill="#fff4e7" opacity="0.30"/><circle cx="395" cy="283" r="0.6" fill="#fff4e7" opacity="0.35"/><circle cx="460" cy="422" r="0.95" fill="#9ed1ed" opacity="0.64"/><circle cx="316" cy="376" r="0.95" fill="#ddfaff" opacity="0.31"/><circle cx="697" cy="75" r="0.6" fill="#fff4e7" opacity="0.45"/><circle cx="743" cy="651" r="0.95" fill="#ddfaff" opacity="0.50"/><circle cx="336" cy="543" r="1.4" fill="#fff4e7" opacity="0.41"/><circle cx="800" cy="4" r="0.6" fill="#ddfaff" opacity="0.19"/><circle cx="227" cy="291" r="0.95" fill="#69e4d2" opacity="0.21"/><circle cx="524" cy="457" r="0.95" fill="#fff4e7" opacity="0.50"/><circle cx="10" cy="7" r="0.95" fill="#ddfaff" opacity="0.26"/><circle cx="661" cy="668" r="0.95" fill="#fff4e7" opacity="0.25"/><circle cx="163" cy="616" r="0.6" fill="#ddfaff" opacity="0.57"/><circle cx="627" cy="122" r="0.95" fill="#9ed1ed" opacity="0.68"/><circle cx="703" cy="505" r="0.6" fill="#69e4d2" opacity="0.69"/><circle cx="873" cy="227" r="1.4" fill="#9ed1ed" opacity="0.34"/><circle cx="612" cy="264" r="1.4" fill="#9ed1ed" opacity="0.31"/><circle cx="724" cy="37" r="0.95" fill="#9ed1ed" opacity="0.50"/><circle cx="414" cy="223" r="0.95" fill="#fff4e7" opacity="0.40"/><circle cx="285" cy="204" r="0.95" fill="#ddfaff" opacity="0.22"/><circle cx="187" cy="225" r="0.6" fill="#69e4d2" opacity="0.29"/><circle cx="188" cy="74" r="0.6" fill="#fff4e7" opacity="0.59"/><circle cx="230" cy="629" r="0.95" fill="#69e4d2" opacity="0.22"/><circle cx="448" cy="564" r="0.6" fill="#fff4e7" opacity="0.33"/><circle cx="430" cy="173" r="2.1" fill="#9ed1ed" opacity="0.31"/><circle cx="22" cy="206" r="0.95" fill="#fff4e7" opacity="0.41"/><circle cx="41" cy="125" r="0.95" fill="#ddfaff" opacity="0.61"/><circle cx="64" cy="340" r="0.6" fill="#69e4d2" opacity="0.17"/><circle cx="286" cy="586" r="0.6" fill="#69e4d2" opacity="0.20"/><circle cx="320" cy="667" r="0.6" fill="#69e4d2" opacity="0.48"/><circle cx="725" cy="5" r="0.95" fill="#ddfaff" opacity="0.22"/><circle cx="304" cy="550" r="0.6" fill="#ddfaff" opacity="0.64"/><circle cx="404" cy="426" r="1.4" fill="#69e4d2" opacity="0.50"/><circle cx="538" cy="330" r="0.95" fill="#ddfaff" opacity="0.24"/><circle cx="556" cy="645" r="2.1" fill="#69e4d2" opacity="0.29"/><circle cx="442" cy="433" r="1.4" fill="#9ed1ed" opacity="0.17"/><circle cx="343" cy="277" r="0.95" fill="#fff4e7" opacity="0.30"/><circle cx="777" cy="623" r="2.1" fill="#69e4d2" opacity="0.49"/><circle cx="247" cy="430" r="0.95" fill="#ddfaff" opacity="0.45"/><circle cx="683" cy="655" r="2.1" fill="#69e4d2" opacity="0.26"/><circle cx="869" cy="463" r="2.1" fill="#ddfaff" opacity="0.24"/><circle cx="698" cy="249" r="0.6" fill="#69e4d2" opacity="0.17"/><circle cx="232" cy="385" r="0.95" fill="#69e4d2" opacity="0.46"/><circle cx="314" cy="134" r="0.95" fill="#69e4d2" opacity="0.37"/><circle cx="408" cy="330" r="1.4" fill="#fff4e7" opacity="0.48"/><circle cx="361" cy="416" r="0.95" fill="#9ed1ed" opacity="0.55"/><circle cx="503" cy="590" r="0.95" fill="#69e4d2" opacity="0.38"/><circle cx="270" cy="26" r="0.6" fill="#69e4d2" opacity="0.25"/><circle cx="538" cy="194" r="1.4" fill="#69e4d2" opacity="0.48"/><circle cx="624" cy="477" r="0.95" fill="#fff4e7" opacity="0.20"/><circle cx="149" cy="152" r="0.95" fill="#9ed1ed" opacity="0.59"/><circle cx="411" cy="500" r="0.6" fill="#69e4d2" opacity="0.21"/><circle cx="873" cy="376" r="0.95" fill="#9ed1ed" opacity="0.49"/><circle cx="774" cy="421" r="0.95" fill="#69e4d2" opacity="0.55"/><circle cx="625" cy="109" r="1.4" fill="#ddfaff" opacity="0.34"/><circle cx="768" cy="388" r="0.95" fill="#9ed1ed" opacity="0.34"/><circle cx="835" cy="547" r="1.4" fill="#9ed1ed" opacity="0.38"/><circle cx="651" cy="115" r="0.95" fill="#9ed1ed" opacity="0.63"/><circle cx="414" cy="93" r="1.4" fill="#69e4d2" opacity="0.50"/><circle cx="632" cy="404" r="0.95" fill="#69e4d2" opacity="0.64"/><circle cx="222" cy="436" r="0.95" fill="#ddfaff" opacity="0.45"/><circle cx="80" cy="108" r="0.6" fill="#fff4e7" opacity="0.42"/><circle cx="700" cy="577" r="0.95" fill="#9ed1ed" opacity="0.60"/><circle cx="673" cy="43" r="0.95" fill="#9ed1ed" opacity="0.58"/><circle cx="581" cy="424" r="0.95" fill="#ddfaff" opacity="0.62"/><circle cx="284" cy="349" r="0.95" fill="#fff4e7" opacity="0.31"/><circle cx="103" cy="644" r="0.95" fill="#fff4e7" opacity="0.42"/><circle cx="873" cy="395" r="0.6" fill="#ddfaff" opacity="0.64"/><circle cx="513" cy="46" r="2.1" fill="#69e4d2" opacity="0.17"/><circle cx="823" cy="690" r="0.95" fill="#ddfaff" opacity="0.53"/><circle cx="56" cy="109" r="1.4" fill="#ddfaff" opacity="0.24"/><circle cx="321" cy="277" r="0.95" fill="#fff4e7" opacity="0.41"/><circle cx="231" cy="362" r="0.95" fill="#9ed1ed" opacity="0.21"/><circle cx="780" cy="108" r="1.4" fill="#9ed1ed" opacity="0.46"/><circle cx="412" cy="84" r="0.6" fill="#9ed1ed" opacity="0.22"/><circle cx="501" cy="527" r="1.4" fill="#ddfaff" opacity="0.70"/><circle cx="164" cy="203" r="0.95" fill="#ddfaff" opacity="0.17"/><circle cx="564" cy="483" r="0.6" fill="#9ed1ed" opacity="0.48"/><circle cx="493" cy="425" r="2.1" fill="#ddfaff" opacity="0.61"/><circle cx="88" cy="168" r="0.95" fill="#ddfaff" opacity="0.39"/><circle cx="249" cy="186" r="0.6" fill="#fff4e7" opacity="0.60"/><circle cx="891" cy="512" r="0.95" fill="#69e4d2" opacity="0.36"/><circle cx="383" cy="57" r="0.95" fill="#69e4d2" opacity="0.31"/><circle cx="704" cy="663" r="0.6" fill="#9ed1ed" opacity="0.21"/><circle cx="589" cy="591" r="0.6" fill="#fff4e7" opacity="0.61"/><circle cx="31" cy="449" r="0.6" fill="#69e4d2" opacity="0.36"/><circle cx="602" cy="560" r="1.4" fill="#ddfaff" opacity="0.62"/><circle cx="670" cy="372" r="1.4" fill="#9ed1ed" opacity="0.56"/><circle cx="121" cy="16" r="1.4" fill="#69e4d2" opacity="0.54"/><circle cx="683" cy="185" r="1.4" fill="#69e4d2" opacity="0.42"/><circle cx="187" cy="245" r="0.95" fill="#9ed1ed" opacity="0.18"/><circle cx="811" cy="301" r="1.4" fill="#ddfaff" opacity="0.53"/><circle cx="452" cy="358" r="0.6" fill="#9ed1ed" opacity="0.20"/><circle cx="408" cy="34" r="0.95" fill="#69e4d2" opacity="0.45"/><circle cx="372" cy="66" r="0.95" fill="#ddfaff" opacity="0.40"/><circle cx="79" cy="121" r="0.6" fill="#ddfaff" opacity="0.24"/><circle cx="809" cy="118" r="0.6" fill="#69e4d2" opacity="0.40"/><circle cx="669" cy="655" r="0.95" fill="#fff4e7" opacity="0.61"/><circle cx="667" cy="156" r="1.4" fill="#69e4d2" opacity="0.36"/><circle cx="611" cy="41" r="0.95" fill="#ddfaff" opacity="0.53"/><circle cx="362" cy="384" r="0.95" fill="#69e4d2" opacity="0.17"/><circle cx="850" cy="49" r="0.6" fill="#fff4e7" opacity="0.35"/><circle cx="568" cy="515" r="0.95" fill="#9ed1ed" opacity="0.65"/><circle cx="367" cy="656" r="0.6" fill="#ddfaff" opacity="0.49"/><circle cx="39" cy="258" r="0.95" fill="#fff4e7" opacity="0.62"/><circle cx="841" cy="626" r="2.1" fill="#69e4d2" opacity="0.41"/><circle cx="813" cy="471" r="0.6" fill="#9ed1ed" opacity="0.65"/><circle cx="415" cy="296" r="0.95" fill="#fff4e7" opacity="0.64"/><circle cx="619" cy="336" r="0.95" fill="#9ed1ed" opacity="0.19"/><circle cx="380" cy="488" r="0.95" fill="#ddfaff" opacity="0.55"/><circle cx="685" cy="571" r="1.4" fill="#69e4d2" opacity="0.38"/><circle cx="13" cy="132" r="1.4" fill="#ddfaff" opacity="0.65"/><circle cx="669" cy="659" r="0.6" fill="#ddfaff" opacity="0.34"/><circle cx="415" cy="52" r="0.6" fill="#9ed1ed" opacity="0.26"/><circle cx="425" cy="195" r="0.6" fill="#9ed1ed" opacity="0.18"/><circle cx="829" cy="366" r="1.4" fill="#ddfaff" opacity="0.25"/><circle cx="528" cy="149" r="1.4" fill="#9ed1ed" opacity="0.67"/><circle cx="380" cy="663" r="1.4" fill="#9ed1ed" opacity="0.61"/><circle cx="535" cy="462" r="0.6" fill="#fff4e7" opacity="0.63"/><circle cx="311" cy="141" r="0.6" fill="#9ed1ed" opacity="0.23"/><circle cx="279" cy="56" r="0.6" fill="#fff4e7" opacity="0.52"/><circle cx="341" cy="605" r="1.4" fill="#9ed1ed" opacity="0.54"/><circle cx="878" cy="23" r="0.6" fill="#fff4e7" opacity="0.46"/><circle cx="855" cy="432" r="2.1" fill="#69e4d2" opacity="0.43"/><circle cx="733" cy="196" r="0.6" fill="#69e4d2" opacity="0.44"/><circle cx="479" cy="264" r="0.6" fill="#9ed1ed" opacity="0.69"/><circle cx="887" cy="609" r="0.6" fill="#fff4e7" opacity="0.21"/><circle cx="371" cy="532" r="0.95" fill="#fff4e7" opacity="0.51"/><circle cx="104" cy="157" r="0.6" fill="#69e4d2" opacity="0.45"/><circle cx="156" cy="620" r="0.95" fill="#ddfaff" opacity="0.44"/><circle cx="570" cy="275" r="0.95" fill="#69e4d2" opacity="0.30"/><circle cx="252" cy="384" r="0.95" fill="#69e4d2" opacity="0.70"/><circle cx="275" cy="339" r="1.4" fill="#69e4d2" opacity="0.60"/><circle cx="148" cy="499" r="0.6" fill="#9ed1ed" opacity="0.36"/><circle cx="357" cy="405" r="0.95" fill="#fff4e7" opacity="0.44"/><circle cx="102" cy="265" r="0.95" fill="#fff4e7" opacity="0.28"/><circle cx="645" cy="88" r="1.4" fill="#69e4d2" opacity="0.56"/><circle cx="219" cy="609" r="1.4" fill="#69e4d2" opacity="0.44"/><circle cx="41" cy="584" r="0.6" fill="#ddfaff" opacity="0.21"/><circle cx="890" cy="174" r="0.95" fill="#69e4d2" opacity="0.33"/><circle cx="551" cy="65" r="1.4" fill="#9ed1ed" opacity="0.26"/><circle cx="545" cy="363" r="1.4" fill="#ddfaff" opacity="0.48"/><circle cx="559" cy="172" r="1.4" fill="#fff4e7" opacity="0.36"/><circle cx="615" cy="69" r="0.95" fill="#9ed1ed" opacity="0.56"/><circle cx="31" cy="54" r="0.95" fill="#fff4e7" opacity="0.36"/><circle cx="342" cy="538" r="0.6" fill="#69e4d2" opacity="0.38"/><circle cx="529" cy="32" r="2.1" fill="#fff4e7" opacity="0.39"/><circle cx="210" cy="662" r="0.6" fill="#fff4e7" opacity="0.50"/><circle cx="429" cy="546" r="0.95" fill="#69e4d2" opacity="0.40"/><circle cx="527" cy="637" r="0.6" fill="#ddfaff" opacity="0.63"/><circle cx="544" cy="96" r="1.4" fill="#9ed1ed" opacity="0.61"/><circle cx="168" cy="580" r="0.6" fill="#fff4e7" opacity="0.55"/><circle cx="142" cy="505" r="1.4" fill="#9ed1ed" opacity="0.39"/><!-- planet and ring -->
+<circle cx="656" cy="275" r="290" fill="#58b5db" opacity=".22" filter="url(#art-soft)"/>
+<circle cx="656" cy="275" r="251" fill="url(#art-planet)" stroke="#67d9eb" stroke-opacity=".33" stroke-width="3"/>
+<circle cx="656" cy="275" r="245" fill="none" stroke="#a7e9fb" stroke-opacity=".13" stroke-width="11"/>
+<path d="M411 230 Q580 92 802 155" fill="none" stroke="#c4f3f9" stroke-opacity=".18" stroke-width="2"/>
+<path d="M451 350 Q660 480 868 305" fill="none" stroke="#88dcf8" stroke-opacity=".19" stroke-width="6"/>
+<ellipse cx="650" cy="285" rx="365" ry="81" transform="rotate(-17 650 285)" fill="none" stroke="#72ddea" stroke-opacity=".17" stroke-width="7"/>
+<!-- distant station silhouette -->
+<g fill="#071b2b" stroke="#74cbd9" stroke-opacity=".24" stroke-width="3">
+<path d="M0 348 L213 323 293 340 360 314 421 342 449 366 535 350 606 320 710 333 766 360 900 345 900 410 0 420Z"/>
+<path d="M378 343 L430 313 506 313 554 347 514 361 409 359Z"/>
+<path d="M455 308 L455 238 465 238 468 308Z"/>
+<path d="M444 257 L480 257" stroke="#8adee2"/>
+</g>
+<!-- perspective hangar and floor -->
+<path d="M0 344 L273 476 282 762 0 1127Z" fill="#0d2030" stroke="#3d647a" stroke-width="4"/>
+<path d="M900 344 L615 476 608 762 900 1127Z" fill="#0a1a2b" stroke="#37596b" stroke-width="4"/>
+<path d="M274 477 L615 477 608 759 282 759Z" fill="#071523" stroke="#578595" stroke-opacity=".57" stroke-width="7"/>
+<path d="M298 495 L597 495 594 732 302 732Z" fill="#16405a" opacity=".53"/>
+<path d="M312 505 L583 505 582 712 315 712Z" fill="url(#art-neb)" stroke="#8ed3db" stroke-opacity=".26" stroke-width="2"/>
+<path d="M283 748 L608 748 900 1200H0Z" fill="url(#art-floor)"/>
+<path d="M0 1165 L326 749 M900 1165L578 749" stroke="#7196a1" stroke-opacity=".34" stroke-width="7"/>
+<path d="M78 1200 L342 755 M825 1200 L560 755" stroke="#66d8da" stroke-opacity=".17" stroke-width="3"/>
+<path d="M0 935 L900 935 M0 1062 L900 1062" stroke="#63828e" stroke-opacity=".16" stroke-width="4"/>
+<path d="M268 755 L0 1110 M615 755L900 1110" stroke="#102d3c" stroke-width="17"/>
+<!-- corridor ceiling -->
+<path d="M0 348 L312 482 581 482 900 348 900 402 604 525 288 525 0 402Z" fill="url(#art-gunmetal)" stroke="#6b8c9d" stroke-opacity=".5" stroke-width="5"/>
+<path d="M0 373 L282 498 609 498 900 373" fill="none" stroke="#6be8df" stroke-opacity=".7" stroke-width="8"/>
+<path d="M0 387 L288 511 605 511 900 387" fill="none" stroke="#b6dbe1" stroke-opacity=".12" stroke-width="13"/>
+<path d="M0 415 L265 543 270 628 0 574Z" fill="#162b3b"/>
+<path d="M900 415 L635 543 633 628 900 574Z" fill="#182b38"/>
+<path d="M0 442 L255 557 M900 442 L649 557" stroke="#7691a1" stroke-opacity=".55" stroke-width="7"/>
+<path d="M0 539 L260 610 M900 539 L640 610" stroke="#365869" stroke-width="9"/>
+<!-- glowing door frame -->
+<path d="M307 745V520 L336 493H561L592 520V745" fill="none" stroke="#40b6bd" stroke-opacity=".18" stroke-width="35" filter="url(#art-glow)"/>
+<path d="M307 745V520 L336 493H561L592 520V745" fill="none" stroke="#9cece2" stroke-opacity=".47" stroke-width="5"/>
+<path d="M330 734V541 L345 519H551L569 541V734" fill="none" stroke="#567687" stroke-width="12"/>
+<path d="M336 522 L559 522" stroke="#ffd59a" stroke-width="7"/>
+<!-- port/righthand equipment -->
+<g transform="translate(740 644)">
+<path d="M-53 -93L61 -130 130 62 37 88Z" fill="#0a1c2b" stroke="#457484" stroke-width="5"/>
+<path d="M-30 -62L49 -86 85 43 8 65Z" fill="#16374a"/>
+<path d="M-11 -32L41 -47 56 5 4 20Z" fill="#2bdad2" opacity=".35"/>
+<path d="M-7 -21L36 -34 M-1 -10L40 -22 M5 2L46 -9" stroke="#a9f0ee" stroke-opacity=".63" stroke-width="5"/>
+</g>
+<!-- backlight ground / ambient -->
+<ellipse cx="448" cy="806" rx="270" ry="240" fill="#3be5d3" opacity=".14" filter="url(#art-soft)"/>
+<ellipse cx="440" cy="1054" rx="253" ry="44" fill="#010710" opacity=".81" filter="url(#art-shadow)"/>
+<!-- floating surveillance sparks --><circle cx="249" cy="629" r="3" fill="#8bf5ef" opacity="0.48"/><circle cx="806" cy="931" r="1" fill="#8bf5ef" opacity="0.30"/><circle cx="165" cy="599" r="1.5" fill="#8bf5ef" opacity="0.38"/><circle cx="129" cy="654" r="1" fill="#ffffff" opacity="0.21"/><circle cx="780" cy="954" r="1.5" fill="#f6bc84" opacity="0.15"/><circle cx="154" cy="833" r="1.5" fill="#f6bc84" opacity="0.35"/><circle cx="174" cy="702" r="1.5" fill="#8bf5ef" opacity="0.28"/><circle cx="484" cy="548" r="3" fill="#8bf5ef" opacity="0.31"/><circle cx="243" cy="966" r="1.5" fill="#f6bc84" opacity="0.54"/><circle cx="272" cy="604" r="1" fill="#ffffff" opacity="0.38"/><circle cx="719" cy="1083" r="1.5" fill="#f6bc84" opacity="0.30"/><circle cx="159" cy="1030" r="1.5" fill="#ffffff" opacity="0.38"/><circle cx="115" cy="738" r="2.2" fill="#ffffff" opacity="0.51"/><circle cx="715" cy="996" r="1" fill="#8bf5ef" opacity="0.45"/><circle cx="802" cy="753" r="2.2" fill="#ffffff" opacity="0.54"/><circle cx="307" cy="700" r="3" fill="#8bf5ef" opacity="0.25"/><circle cx="480" cy="1086" r="1.5" fill="#ffffff" opacity="0.23"/><circle cx="810" cy="670" r="1.5" fill="#8bf5ef" opacity="0.43"/><circle cx="830" cy="616" r="1" fill="#8bf5ef" opacity="0.38"/><circle cx="575" cy="1048" r="1" fill="#ffffff" opacity="0.45"/><circle cx="268" cy="700" r="1" fill="#ffffff" opacity="0.21"/><circle cx="650" cy="1020" r="1" fill="#f6bc84" opacity="0.25"/><circle cx="727" cy="861" r="2.2" fill="#f6bc84" opacity="0.17"/><circle cx="818" cy="693" r="3" fill="#f6bc84" opacity="0.32"/><circle cx="596" cy="554" r="2.2" fill="#8bf5ef" opacity="0.27"/><circle cx="723" cy="787" r="3" fill="#8bf5ef" opacity="0.19"/><circle cx="581" cy="560" r="1" fill="#f6bc84" opacity="0.15"/><circle cx="271" cy="697" r="3" fill="#f6bc84" opacity="0.48"/><circle cx="826" cy="784" r="1.5" fill="#f6bc84" opacity="0.53"/><circle cx="249" cy="854" r="3" fill="#8bf5ef" opacity="0.17"/><circle cx="470" cy="556" r="1.5" fill="#ffffff" opacity="0.41"/><circle cx="792" cy="718" r="1.5" fill="#ffffff" opacity="0.36"/><circle cx="832" cy="718" r="2.2" fill="#8bf5ef" opacity="0.48"/><circle cx="445" cy="1061" r="2.2" fill="#f6bc84" opacity="0.14"/><circle cx="256" cy="983" r="3" fill="#8bf5ef" opacity="0.15"/><circle cx="211" cy="610" r="1" fill="#f6bc84" opacity="0.32"/><circle cx="291" cy="943" r="1" fill="#8bf5ef" opacity="0.13"/><circle cx="566" cy="1120" r="3" fill="#ffffff" opacity="0.25"/><circle cx="487" cy="605" r="1" fill="#f6bc84" opacity="0.22"/><circle cx="237" cy="1047" r="2.2" fill="#f6bc84" opacity="0.29"/><circle cx="618" cy="1111" r="1" fill="#ffffff" opacity="0.15"/><circle cx="615" cy="571" r="3" fill="#ffffff" opacity="0.52"/><circle cx="530" cy="1107" r="2.2" fill="#8bf5ef" opacity="0.19"/><circle cx="619" cy="1096" r="1" fill="#ffffff" opacity="0.18"/><circle cx="223" cy="927" r="2.2" fill="#8bf5ef" opacity="0.30"/><circle cx="314" cy="1097" r="1" fill="#ffffff" opacity="0.23"/><circle cx="755" cy="892" r="1" fill="#ffffff" opacity="0.52"/><circle cx="813" cy="709" r="1.5" fill="#f6bc84" opacity="0.37"/><circle cx="631" cy="568" r="1.5" fill="#ffffff" opacity="0.39"/><!-- astronaut backplate and equipment -->
+<g stroke-linejoin="round" stroke-linecap="round">
+<!-- glow around hero -->
+<path d="M307 752 Q315 587 458 583 Q622 580 636 771L635 1006 297 1010Z" fill="#5cfff0" opacity=".16" filter="url(#art-soft)"/>
+<!-- backpack silhouette -->
+<path d="M343 781 L324 719 Q325 673 369 657L533 652 Q576 673 589 724 L578 894 340 900Z" fill="#0b1827" stroke="#73b5ba" stroke-width="15"/>
+<path d="M327 738Q325 677 365 665L385 682 373 875 325 866Z" fill="url(#art-metal)" stroke="#0b2134" stroke-width="11"/>
+<path d="M552 681L585 671Q617 708 609 781L590 887 549 873Z" fill="url(#art-metal)" stroke="#0b2134" stroke-width="11"/>
+<path d="M336 733L354 722 357 845 337 842Z" fill="#6aefd9" opacity=".72"/>
+<path d="M582 708L596 713 589 841 571 843Z" fill="#f2ad6c" opacity=".88"/>
+<!-- legs: articulated armor and boots -->
+<path d="M369 946L437 932 446 1063 420 1114 364 1118 347 1086Z" fill="url(#art-armor)" stroke="#091926" stroke-width="14"/>
+<path d="M482 935L550 938 561 1083 542 1117 475 1112 460 1067Z" fill="url(#art-gunmetal)" stroke="#091926" stroke-width="14"/>
+<path d="M367 1025L437 1021 429 1059 364 1063Z" fill="url(#art-metal)" stroke="#0a1b27" stroke-width="6"/>
+<path d="M480 1019L552 1023 553 1060 479 1055Z" fill="url(#art-metal)" stroke="#0a1b27" stroke-width="6"/>
+<path d="M369 1083 L438 1080 449 1127 413 1151 330 1144 330 1121Z" fill="#172c3b" stroke="#0a111b" stroke-width="14"/>
+<path d="M479 1080 L553 1079 578 1120 567 1143 463 1143 463 1110Z" fill="#172a3a" stroke="#0a111b" stroke-width="14"/>
+<path d="M338 1132L423 1140 M471 1138L558 1133" stroke="#65eee0" stroke-width="6" opacity=".76"/>
+<!-- arms underneath -->
+<path d="M349 728 L288 757 262 915 284 1007 329 1009 345 948 355 826Z" fill="url(#art-gunmetal)" stroke="#081722" stroke-width="16"/>
+<path d="M555 733L614 756 663 913 639 1004 588 1007 561 955 552 827Z" fill="url(#art-gunmetal)" stroke="#081722" stroke-width="16"/>
+<!-- cuffs -->
+<path d="M276 914L339 915 335 952 267 948Z" fill="url(#art-metal)" stroke="#0c2230" stroke-width="8"/>
+<path d="M600 912L654 911 668 947 603 954Z" fill="url(#art-metal)" stroke="#0c2230" stroke-width="8"/>
+<!-- shoulder plates -->
+<path d="M346 695Q302 697 278 740L268 798 331 827 362 790 374 720Z" fill="url(#art-metal)" stroke="#091a29" stroke-width="15"/>
+<path d="M547 701Q615 689 645 763L650 802 589 826 554 788Z" fill="url(#art-armor)" stroke="#081b2a" stroke-width="15"/>
+<path d="M283 772L338 792 M580 797L645 779" stroke="#95ffff" stroke-opacity=".85" stroke-width="8"/>
+<!-- torso -->
+<path d="M368 716L421 686 514 687 565 726 574 888 547 980 375 979 341 884Z" fill="url(#art-armor)" stroke="#0a1c2b" stroke-width="19"/>
+<path d="M379 736L421 715 509 716 538 736 531 876 388 880Z" fill="url(#art-gunmetal)" stroke="#8cc1c4" stroke-width="8"/>
+<path d="M392 733L418 716 510 717 536 739 499 788 422 791Z" fill="url(#art-metal)" stroke="#0d2232" stroke-width="8"/>
+<path d="M395 855L529 853 548 911 528 956 390 956 372 914Z" fill="#223e4d" stroke="#091b2a" stroke-width="10"/>
+<path d="M381 898L533 898" stroke="#7ee6de" stroke-opacity=".64" stroke-width="10"/>
+<path d="M393 927L516 927" stroke="#9fbcc4" stroke-opacity=".35" stroke-width="9"/>
+<path d="M408 783L514 783 525 853 400 852Z" fill="#0b1e2e" stroke="#a8d9df" stroke-width="6"/>
+<path d="M423 797L499 797 490 827 433 827Z" fill="#1b505e"/>
+<path d="M449 802L476 802 482 816 470 833 450 833 439 817Z" fill="#80fff2" filter="url(#art-glow)" opacity=".5"/>
+<path d="M449 802L476 802 482 816 470 833 450 833 439 817Z" fill="#5cf4db" stroke="#c5ffff" stroke-width="3"/>
+<path d="M381 744L393 850 M525 743L519 852" stroke="#b3fff1" stroke-opacity=".41" stroke-width="7"/>
+<!-- helmet neck -->
+<path d="M393 686L397 716Q451 740 527 716L531 684Z" fill="#101d2c" stroke="#a2b4ba" stroke-width="15"/>
+<!-- helmet shell -->
+<path d="M363 620Q357 537 454 524 Q561 524 574 619L566 708Q546 753 461 759 Q381 743 360 705Z" fill="url(#art-metal)" stroke="#101e2f" stroke-width="22"/>
+<path d="M368 617Q370 565 455 554 Q547 553 561 620L561 694Q556 732 464 740Q381 729 368 689Z" fill="url(#art-visor)" stroke="#0b1e31" stroke-width="14"/>
+<!-- visor reflected glints -->
+<g clip-path="url(#art-helmet-clip)">
+<path d="M366 617 Q425 561 512 572 L489 594 Q421 600 386 671Z" fill="#dcffff" opacity=".43"/>
+<path d="M515 558L590 599 560 646 494 568Z" fill="#91f7ff" opacity=".21"/>
+<path d="M376 686 Q457 720 565 687" fill="none" stroke="#091d35" stroke-width="25" opacity=".48"/>
+</g>
+<path d="M375 700Q448 754 558 698" stroke="#78eeea" stroke-opacity=".62" stroke-width="7" fill="none"/>
+<!-- ear modules -->
+<path d="M353 626L329 624 326 692 364 713Z" fill="#496978" stroke="#101d2c" stroke-width="11"/>
+<path d="M567 627L592 618 602 692 564 713Z" fill="#426777" stroke="#101d2c" stroke-width="11"/>
+<path d="M334 656 L354 656 M570 657 L593 657" stroke="#ffc783" stroke-width="10"/>
+<path d="M373 596L385 570 410 554 M521 553L543 572 551 600" fill="none" stroke="#c2f8ed" stroke-opacity=".71" stroke-width="10"/>
+<path d="M433 545L490 545" stroke="#ffca82" stroke-width="8"/>
+<!-- insignia and finish -->
+<path d="M448 755L472 755" stroke="#ffd69d" stroke-width="6"/>
+<circle cx="389" cy="908" r="5" fill="#b3faec"/><circle cx="523" cy="908" r="5" fill="#b3faec"/>
+<path d="M344 830L347 881 M594 839L606 885" stroke="#a9ffff" stroke-opacity=".37" stroke-width="6"/>
+</g>
+<rect y="1020" width="900" height="180" fill="#040b14" opacity=".27"/>
+<rect width="900" height="1200" fill="none" stroke="#d7efff" stroke-opacity=".06" stroke-width="20"/>
+</svg></div>
+    <div class="lobby-key-top">
+      <div class="lobby-signal"><span class="lobby-signal-dot"></span> DEEP SPACE / MISSION CONTROL</div>
+      <h2 class="lobby-key-title">STARSHIP <em>MEGA</em></h2>
+      <p class="lobby-key-subtitle">TRUST NO ONE. SURVIVE TOGETHER.</p>
+    </div>
+    <div class="launch-scene lobby-map-dock">
+      <canvas id="launchMapArt" width="720" height="408" aria-label="Selected destination tactical map"></canvas>
+      <div class="lobby-destination-copy"><small>YOUR DESTINATION</small><span id="launchDestination">Starship · Deck overview</span></div>
+    </div>
+    <div class="lobby-key-bottom"><span id="launchWorldType">ORBITAL RESEARCH VESSEL</span><span>3 WORLDS &nbsp; / &nbsp; 8 MODES</span></div>
+  </div>
+  <div class="launch-content">
+   <div class="eyebrow">5 MAPS · SKIN MARKET · SHARED WI-FI</div><h2 id="launchTitle">Play</h2><div class="lobby-feature-strip" aria-label="Game features"><span>✦ 3D IMMERSION</span><span>◈ 8 GAME MODES</span><span>⌁ WI-FI CO-OP</span></div>
+   <div id="identityFields" class="identity-fields"><label>PILOT NAME<input id="playerName" value="Pilot" maxlength="18" autocomplete="off" aria-label="Your nickname"></label><label>SUIT<select id="playerColor" aria-label="Suit color"><option value="#69e4d2">Mint</option><option value="#f3b65e">Gold</option><option value="#55bfd5">Blue</option><option value="#a999ef">Purple</option><option value="#ed8094">Pink</option><option value="#75c7a0">Green</option><option value="#f08b62">Orange</option><option value="#97b4db">Silver</option><option value="#da404f">Crimson</option><option value="#e9dfc4">Ivory</option><option value="#4e83ff">Cobalt</option><option value="#8f5e41">Copper</option><option value="#c9eb58">Lime</option><option value="#434956">Charcoal</option><option value="#ce71db">Orchid</option></select></label></div>
+   <div id="launchMain"><div class="map-summary"><canvas id="selectedMapThumb" width="160" height="91" aria-label="Selected map layout"></canvas><div><span class="eyebrow">XARITA / MAP</span><strong id="selectedMapName">Starship</strong><small id="selectedMapDetail"></small></div><button id="changeMap" type="button">Change</button></div><p id="homeMessage" class="network-status error" role="status" hidden></p>
+    <div class="player-count-setting mode-setting"><label for="gameMode">GAME MODE<select id="gameMode"><option value="classic">Classic</option><option value="hide">Hide &amp; Seek</option><option value="infection">Infection</option><option value="rush">Task Rush</option><option value="escape">Escape the Ship</option><option value="zombie">Zombie Survival</option><option value="battle">Team Battle</option><option value="boss">Boss Battle</option></select></label><p id="gameModeHint"></p></div>
+    <div class="player-count-setting"><label for="playerCount">PLAYERS<select id="playerCount" aria-label="Total players"><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7" selected>7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option><option value="11">11 players</option><option value="12">12 players</option><option value="13">13 players</option><option value="14">14 players</option><option value="15">15 players</option></select></label><p id="playerCountHint"></p></div>
+    <div class="frontier-profile"><span class="rank-mark" aria-hidden="true">⬡</span><div><strong data-rank>Bronze · LV 1</strong><small>FRONTIER RECORD</small></div><div class="frontier-xp"><small data-xp>0 / 100 XP</small><div class="track"><span data-xp-fill></span></div></div></div>
+    <div class="frontier-menu"><button id="enterHangar" type="button">Enter 3D Hangar <b>EXPLORE ›</b></button><button id="openArmory" type="button">Weapon Armory</button><button id="openStory" type="button">Story Mode</button></div>
+    <button id="startSolo" class="role-choice crew"><span class="choice-icon accent">✧</span><span><strong>Play solo</strong><small id="soloCountLabel"></small></span></button>
+    <button id="hostOnline" class="role-choice online"><span class="choice-icon">⌘</span><span><strong>Create Wi-Fi room</strong><small>Play together on the same Wi-Fi · 3–15 players</small></span></button>
+    <button id="showJoin" class="role-choice"><span class="choice-icon">↗</span><span><strong>Join Wi-Fi room</strong><small>Open the host’s address, then enter their code</small></span></button>
+    <div class="button-row" style="margin:8px 0"><button id="hostLan" type="button" style="flex:1;font-size:12px">Host Wi-Fi (LAN)</button><button id="joinLan" type="button" style="flex:1;font-size:12px">Join Wi-Fi (LAN)</button></div>
+    <button id="classGuide" type="button" class="class-btn">Class guide · 6 special roles</button><button id="openShop" class="shop-launch"><span>✦ <b>Open market</b><small>Legendary outfits · Pets · Upgrades</small></span><strong><span data-credits>150</span> CR</strong></button>
+    <p id="wifiStatus" class="wifi-status" role="status">Checking the Wi-Fi server…</p>
+    <div class="launch-tip"><b>1–3 Impostors. Random classes.</b><br>One Windows laptop runs <b>START-WIFI.cmd</b>. Friends open its Wi-Fi address in their browser.</div>
+   </div>
+   <form id="joinPanel" hidden><p id="joinInstructions" class="dialog-subtitle"></p><label id="hostAddressGroup" class="code-label host-address-label" hidden>HOST’S WI-FI ADDRESS<input id="hostAddress" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.25:3000" aria-label="Host Wi-Fi address"><small>Use the address shown on the host laptop. Friends use its Wi-Fi IP address; localhost means your own device.</small></label><label class="code-label">ROOM CODE<input id="roomCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB7K3Q" aria-label="Room code"></label><div class="button-row" style="margin-top:16px"><button id="joinOnline" class="primary" type="submit">Join room</button><button id="joinBack" type="button">Back</button></div><p id="joinError" class="network-status" role="status"></p></form>
+   <div id="lobbyPanel" hidden><div class="room-card"><div><div class="eyebrow">ROOM CODE</div><strong id="lobbyCode">······</strong></div><button id="copyRoom" class="icon-button" disabled>Copy</button></div><div class="wifi-share"><label for="joinAddress">ADDRESS FOR FRIENDS ON THIS WI-FI</label><div class="share-row"><input id="joinAddress" readonly spellcheck="false" aria-label="Wi-Fi join address" placeholder="The host’s Wi-Fi address"><button id="copyJoinAddress" type="button" disabled>Copy</button></div><small id="addressHelp"></small></div><p id="lobbyStatus" class="network-status" role="status">Connecting to the Wi-Fi server…</p><div class="map-summary lobby-map"><canvas id="lobbyMapThumb" width="160" height="91" aria-label="Room map layout"></canvas><div><span class="eyebrow">ROOM MAP</span><strong id="lobbyMapName">Starship</strong><small id="lobbyMapDetail"></small></div><button id="changeLobbyMap" type="button" disabled>Change</button></div><div class="player-count-setting mode-setting"><label for="lobbyGameMode">GAME MODE<select id="lobbyGameMode" disabled><option value="classic">Classic</option><option value="hide">Hide &amp; Seek</option><option value="infection">Infection</option><option value="rush">Task Rush</option><option value="escape">Escape the Ship</option><option value="zombie">Zombie Survival</option><option value="battle">Team Battle</option><option value="boss">Boss Battle</option></select></label><p id="lobbyGameModeHint"></p></div><div class="player-count-setting lobby-count"><label for="lobbyPlayerLimit">ROOM PLAYER LIMIT<select id="lobbyPlayerLimit" aria-label="Room player limit" disabled><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7" selected>7 players</option><option value="8">8 players</option><option value="9">9 players</option><option value="10">10 players</option><option value="11">11 players</option><option value="12">12 players</option><option value="13">13 players</option><option value="14">14 players</option><option value="15">15 players</option></select></label><p id="lobbyCountHint">The host sets the limit. At least 3 players are needed.</p></div><div id="lobbyRoster" class="lobby-roster"></div><div class="button-row"><button id="readyButton" class="primary" hidden>Ready</button><button id="launchOnline" class="primary" hidden>Start match</button><button id="lobbyShop">Market</button><button id="leaveLobby">Leave room</button></div><p class="online-foot">Friends only need a browser on the same Wi-Fi. Keep the room host’s tab and the server window open until everyone finishes.</p></div>
+  </div>
+ </section>
+</div>
+<div id="modalOverlay" class="overlay" hidden><section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header class="dialog-header"><div><div id="modalEyebrow" class="eyebrow">SHIP INTERFACE</div><h2 id="modalTitle"></h2></div><button id="modalClose" class="dialog-close" aria-label="Close panel">×</button></header><div id="modalBody" class="dialog-body"></div></section></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- core.js -->
+<script src="scripts/script-01.js"></script>
+<!-- world.js -->
+<script src="scripts/script-02.js"></script>
+<!-- tasks.js -->
+<script src="scripts/script-03.js"></script>
+<!-- shop.js -->
+<script src="scripts/script-04.js"></script>
+<!-- network.js -->
+<script src="scripts/script-05.js"></script>
+<!-- peerjs.js -->
+<!-- Bundled PeerJS license:
+Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
+
+(The MIT License)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. -->
+<script src="scripts/script-06.js"></script>
+<!-- online.js -->
+<script src="scripts/script-07.js"></script>
+<!-- renderer3d.js -->
+<script src="scripts/script-08.js"></script>
+<!-- main.js -->
+<script src="scripts/script-09.js"></script>
+<script src="scripts/script-10.js" id="wifiHostKit" type="application/octet-stream" data-filename="Starship-WiFi.zip"></script>
+</body>
+</html>
